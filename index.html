@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e9edf0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Ma semaine de muscu">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Ma semaine de muscu</title>
+<meta name="claude:search" content="Carnet d’entraînement de musculation pour téléphone. On choisit le jour de la semaine, on note la charge et les répétitions de chaque série, et un minuteur de repos de 2 minutes aide entre les séries. La charge monte de 2 kg quand toutes les séries atteignent 12 répétitions. Garde l’historique des séances et trace des graphiques de progression. Se range parmi les workout trackers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9edf0;--card:#fff;--tx:#10161c;--mu:#59636d;--ln:#d3d9de;--ac:#0b57d0;--acbg:#e3ecfb;--ok:#0a7d3b;--okbg:#d6f3e0;
+--hd:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--bd:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12171c;--card:#1b2128;--tx:#eef1f4;--mu:#9aa5b0;--ln:#2d363f;--ac:#7aa7ff;--acbg:#1b2a45;--ok:#5ee08f;--okbg:#12361f}}
+:root[data-theme="dark"]{--bg:#12171c;--card:#1b2128;--tx:#eef1f4;--mu:#9aa5b0;--ln:#2d363f;--ac:#7aa7ff;--acbg:#1b2a45;--ok:#5ee08f;--okbg:#12361f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 var(--bd);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--ln)}
+nav{display:flex}
+nav button{flex:1;min-width:0;height:52px;border:0;background:none;color:var(--mu);font:700 19px var(--hd);position:relative;padding:0}
+nav button.on{color:var(--ac);box-shadow:inset 0 -3px 0 var(--ac)}
+nav button.td::after{content:"";position:absolute;top:8px;right:50%;margin-right:-17px;width:6px;height:6px;border-radius:50%;background:var(--ok)}
+main{padding:14px 12px 110px;max-width:640px;margin:0 auto}
+h2{font:700 30px/1.1 var(--hd);margin:4px 2px 14px}
+h2 small{display:block;font:500 14px var(--bd);color:var(--mu);margin-top:4px}
+.ss{background:var(--card);border-left:5px solid var(--ac);border-radius:6px;margin-bottom:14px;padding:4px 12px 8px}
+.ss h3{font:600 15px var(--bd);color:var(--mu);margin:8px 0 0}
+.ex{padding:10px 0 12px;border-top:1px solid var(--ln)}
+.ex:first-of-type{border-top:0}
+.nm{font:700 24px/1.15 var(--hd);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{font:600 12px var(--bd);font-style:normal;background:var(--acbg);color:var(--ac);padding:2px 8px;border-radius:99px}
+.wr{display:flex;align-items:center;gap:8px;margin:8px 0}
+.wr button{width:48px;height:48px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:700 26px var(--hd)}
+.wr input{width:92px;height:48px;text-align:center;font:700 28px var(--hd)}
+.wr span{color:var(--mu);font-weight:600}
+input{border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--tx);min-width:0}
+.sets{display:flex;gap:8px}
+.rp{flex:1;height:52px;text-align:center;font:700 24px var(--hd)}
+.rp.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.st{margin-top:8px;font-size:14px;color:var(--mu)}
+.up{width:100%;min-height:48px;border:0;border-radius:8px;background:var(--ok);color:var(--card);font:700 17px var(--bd)}
+small.n{display:block;margin-top:6px;font-size:13px;color:var(--mu)}
+.card{background:var(--card);border-radius:6px;padding:18px 16px;border-left:5px solid var(--ac)}
+.card b{font:700 26px var(--hd)}
+.card p{margin:6px 0 0;color:var(--mu)}
+.ghost{width:100%;min-height:46px;border:1px solid var(--ln);border-radius:8px;background:none;color:var(--mu);font:600 15px var(--bd)}
+.pr{display:flex;gap:10px;align-items:baseline;background:var(--card);padding:11px 12px;border-bottom:1px solid var(--ln)}
+.pr span{flex:1}.pr b{font:700 20px var(--hd)}.pr em{font-style:normal;color:var(--ok);font-weight:700;min-width:62px;text-align:right}
+h4{font:700 20px var(--hd);margin:20px 2px 8px}
+#tm{position:fixed;left:0;right:0;bottom:0;z-index:12;display:none;justify-content:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--ln)}
+#tb{width:100%;max-width:616px;height:56px;border:0;border-radius:10px;background:var(--ac);color:var(--card);font:700 28px var(--hd)}
+#tb.done{background:var(--ok)}
+.mu{color:var(--mu);margin:6px 2px}
+.msg{background:var(--okbg);color:var(--ok);padding:10px 12px;border-radius:6px;margin:0 0 12px;font-weight:600}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><nav id="tabs"></nav></header>
+<main id="main"></main>
+<div id="tm"><button id="tb">Repos 2:00</button></div>
+<script>
+const EX={
+dc:["Développé couché",56,4],
+inc:["Développé incliné",42,4],
+sp:["Shoulder press",null,4],
+pb:["Penché buste haltères",15,4,"Prévu : 20 kg. Gros saut, donc repars plus bas en reps."],
+row:["Rowing machine",null,4],
+lp:["Leg press",null,4],
+cr:["Crunch poulie haute, à genoux",null,4],
+cb:["Curl biceps poulie basse",null,4],
+ci:["Curl incliné haltères",10,4,"10 → 12 kg fait +20 %. Si c’est trop dur, passe par 11 kg."],
+et:["Extension triceps poulie haute",null,4],
+di:["Dips",0,4,"Poids du corps. La charge est le lest ajouté."],
+bz:["Curl barre Z",null,4],
+ab:["Abdos au max",null,4,"Au max, sans objectif de 12.",1],
+bf:["Barre au front au sol",null,4],
+eh:["Extension triceps haltère",null,4],
+tv:["Tirage vertical",null,3,"Poulie ou tractions.",0,1],
+el:["Élévations latérales",null,3,"Léger, 12 à 15 reps.",0,1],
+lc:["Leg curl",null,3,"Pour les ischios.",0,1],
+mo:["Mollets debout",null,3,"Amplitude complète.",0,1],
+gs:["Goblet squat",null,3,"Un haltère contre la poitrine.",0,1],
+rd:["Soulevé de terre roumain",null,3,"Haltères, dos plat.",0,1]};
+const A=[["dc","cr"],["inc","tv"],["sp","pb"],["row","lp"]];
+const P={1:A,5:A,2:[["cb","cr"],["ci","el"],["et","pb"],["di"],["lc","mo"]],6:[["bz","ab"],["ci","gs"],["bf","pb"],["eh","rd"]]};
+const T={1:"Lundi",2:"Mardi",3:"Mercredi",4:"Jeudi",5:"Vendredi",6:"Samedi",0:"Dimanche"};
+const SUB={1:"Pecs, épaules, dos, jambes",5:"Pecs, épaules, dos, jambes",2:"Bras, jambes",6:"À la maison, haltères"};
+const L=["Dim","Lun","Mar","Mer","Jeu","Ven","Sam","Suivi"],O=[1,2,3,4,5,6,0,7];
+const K="fit-v1";let S={w:{},r:{},s:{},h:[],log:{},t:0},SY="Sauvegarde sur ce téléphone seulement.",msg="",DB=null,UID=null,tm0=0;
+try{const x=JSON.parse(localStorage.getItem(K));if(x&&x.w)S=Object.assign(S,x)}catch(e){}
+const base=()=>"data/users/"+UID;
+const clone=o=>JSON.parse(JSON.stringify(o));
+const has=id=>Object.prototype.hasOwnProperty.call(EX,id);
+function pushState(){if(!DB||!UID)return;const o=clone(S);delete o.log;DB.doc(base()+"/state").set(o).then(()=>{SY="Synchronisé avec ton compte."}).catch(()=>{SY="Synchronisation impossible : données gardées sur ce téléphone."})}
+const store=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const save=()=>{S.t=Date.now();store();clearTimeout(tm0);tm0=setTimeout(pushState,1500)};
+const pad=n=>String(n).padStart(2,"0");
+const iso=t=>t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate());
+function mon(d){const t=new Date(d+"T12:00:00");t.setDate(t.getDate()-(t.getDay()+6)%7);return iso(t)}
+const okS=s=>s&&/^\d{4}-\d{2}-\d{2}$/.test(s.d)&&s.ex&&typeof s.ex==="object";
+const fmt=d=>d.split("-").reverse().slice(0,2).join("/");
+const W=id=>S.w[id]!==undefined?S.w[id]:EX[id][1];
+const ST=id=>S.s[id]!==undefined?S.s[id]:EX[id][1];
+function setW(id,w){S.w[id]=w;if(w!=null&&ST(id)==null)S.s[id]=w;save()}
+const cur=new Date().getDay();let tab=cur;
+function stat(id,d){
+const e=EX[id];if(e[4])return"";
+const r=S.r[d+":"+id]||[],w=W(id);
+const f=Array.from({length:e[2]},(_,i)=>r[i]).filter(x=>x!=null);
+if(f.length===e[2]&&Math.min(...f)>=12&&w!=null)return`<b style="color:var(--ok)">${e[2]}×12 réussi : ${w+2} kg la prochaine fois</b>`;
+return`Objectif : ${e[2]}×12 sur chaque série`}
+function card(d,id){
+const e=EX[id],r=S.r[d+":"+id]||[],w=W(id);
+const sets=Array.from({length:e[2]},(_,i)=>`<input class="rp${r[i]>=12&&!e[4]?" ok":""}" type="number" inputmode="numeric" placeholder="12" value="${r[i]==null?"":r[i]}" data-i="${i}" aria-label="Série ${i+1}">`).join("");
+const wr=e[4]?"":`<div class="wr"><button data-a="wm" aria-label="Moins 1 kg">−</button><input class="w" type="number" inputmode="decimal" step="0.5" placeholder="kg" value="${w==null?"":w}" aria-label="Charge en kg"><span>kg</span><button data-a="wp" aria-label="Plus 1 kg">+</button></div>`;
+return`<div class="ex" data-id="${id}" data-d="${d}"><div class="nm">${e[0]}${e[5]?'<i class="pill">Ajout</i>':""}</div>${wr}<div class="sets">${sets}</div><div class="st">${stat(id,d)}</div>${e[3]?`<small class="n">${e[3]}</small>`:""}</div>`}
+function day(d){
+if(!P[d]){
+const t={3:["Piscine","Un max de longueurs."],4:["Repos","Sommeil, eau, marche légère si tu en as envie."],0:["Fractionné au tapis","30 min : 5 min d’échauffement, 6 × (2 min rapide, 2 min lent), 1 min de retour au calme. Reste modéré si tu es fatigué."]}[d];
+return`<h2>${T[d]}</h2><div class="card"><b>${t[0]}</b><p>${t[1]}</p></div>`}
+return`<h2>${T[d]}<small>${SUB[d]}. Repos 2 min entre chaque tour.</small></h2>`+P[d].map((b,i)=>`<section class="ss"><h3>${b.length>1?"Superset":"Seul"} ${"ABCDE"[i]}</h3>${b.map(id=>card(d,id)).join("")}</section>`).join("")+`<button class="up" data-a="fin" data-d="${d}">Terminer la séance</button><button class="ghost" style="margin-top:10px" data-a="clr" data-d="${d}">Effacer les reps du jour</button>`}
+function spark(v){if(v.length<2)return"";const lo=Math.min(...v),hi=Math.max(...v),n=v.length-1;return`<svg viewBox="0 0 100 24" width="100" height="24" style="display:block;margin-top:4px" aria-hidden="true"><polyline points="${v.map((y,i)=>(i/n*96+2).toFixed(1)+","+(hi===lo?12:22-(y-lo)/(hi-lo)*20).toFixed(1)).join(" ")}" fill="none" stroke="var(--ac)" stroke-width="2" stroke-linejoin="round"/></svg>`}
+function suivi(){
+const pts={},vol={};
+for(const m in S.log)for(const s of S.log[m]){if(!okS(s))continue;const wk=mon(s.d);for(const id in s.ex){if(!has(id))continue;const e=s.ex[id],w=+e.w||0;(pts[id]=pts[id]||[]).push(w);vol[wk]=(vol[wk]||0)+w*(e.r||[]).reduce((a,b)=>a+(+b||0),0)}}
+const wks=Object.keys(vol).sort().slice(-8),mx=Math.max(1,...wks.map(k=>vol[k]));
+const bars=wks.length?`<svg viewBox="0 0 ${wks.length*46} 118" width="100%" role="img" aria-label="Charge totale soulevée par semaine">${wks.map((k,i)=>{const h=Math.round(vol[k]/mx*76),x=i*46+23;return`<rect x="${x-17}" y="${92-h}" width="34" height="${h}" rx="3" fill="var(--ac)"/><text x="${x}" y="${86-h}" text-anchor="middle" font-size="11" fill="var(--tx)">${String(Math.round(vol[k]/100)/10).replace(".",",")} t</text><text x="${x}" y="110" text-anchor="middle" font-size="11" fill="var(--mu)">${fmt(k)}</text>`}).join("")}</svg>`:'<p class="mu">Termine une séance pour voir ton graphique.</p>';
+const rows=Object.keys(EX).filter(id=>!EX[id][4]&&W(id)!=null).map(id=>{const s=ST(id),g=s==null?0:+(W(id)-s).toFixed(1);return`<div class="pr"><span>${EX[id][0]}${spark(pts[id]||[])}</span><b>${W(id)} kg</b><em>${g>0?"+"+g+" kg":""}</em></div>`}).join("");
+const ses=[].concat(...Object.values(S.log)).filter(okS).sort((a,b)=>a.d<b.d?1:-1).slice(0,6).map(s=>`<div class="pr"><span>${fmt(s.d)} · ${T[+s.dy]||""}</span><b>${Object.keys(s.ex).filter(has).length} exercices</b></div>`).join("");
+const h=S.h.filter(x=>has(x.id)&&/^\d{4}-\d{2}-\d{2}$/.test(x.d)).slice(-8).reverse().map(x=>`<div class="pr"><span>${fmt(x.d)}</span><span>${EX[x.id][0]}</span><b>${+x.w} kg</b></div>`).join("");
+return`<h2>Progression</h2><p class="mu">${SY}</p><h4>Charge totale par semaine</h4>${bars}<h4>Charges</h4>${rows||'<p class="mu">Renseigne une charge pour la suivre ici.</p>'}<h4>Dernières séances</h4>${ses||'<p class="mu">Aucune pour le moment.</p>'}<h4>Dernières montées de charge</h4>${h||'<p class="mu">Aucune pour le moment. Elles s’ajoutent à la fin d’une séance où tu atteins 12 reps partout.</p>'}`}
+function finish(d){
+const dt=iso(new Date()),ex={};
+for(const k in S.r){const p=k.split(":"),id=p[1];if(+p[0]!==d||!has(id))continue;const r=Array.from({length:EX[id][2]},(_,i)=>S.r[k][i]==null?null:S.r[k][i]);if(r.some(x=>x!=null))ex[id]={w:W(id)==null?0:W(id),r:r}}
+if(!Object.keys(ex).length){msg="Aucune rep à enregistrer.";render();return}
+const m=dt.slice(0,7),a=S.log[m]=(S.log[m]||[]).filter(x=>x.id!==dt+"-"+d);
+a.push({id:dt+"-"+d,d:dt,dy:d,ex:ex});
+const ups=[];
+for(const id in ex){const e=EX[id];if(!e[4]&&W(id)!=null&&ex[id].r.every(x=>x!=null&&x>=12)){const w=W(id)+2;setW(id,w);S.h.push({d:dt,id:id,w:w});ups.push(e[0]+" "+w+" kg")}}
+for(const k in S.r)if(k.startsWith(d+":"))delete S.r[k];
+msg="Séance enregistrée."+(ups.length?" Charges à monter : "+ups.join(", ")+".":"");
+save();render();window.scrollTo(0,0);
+if(DB&&UID)DB.doc(base()+"/lists/log/"+m).set({m:m,s:clone(a)}).catch(()=>{SY="Séance gardée sur ce téléphone, synchronisation impossible."})}
+function render(){
+document.getElementById("tabs").innerHTML=O.map(d=>`<button data-a="tab" data-d="${d}" class="${d===tab?"on":""}${d===cur?" td":""}">${L[d]}</button>`).join("");
+document.getElementById("main").innerHTML=(msg?`<p class="msg">${msg}</p>`:"")+(tab===7?suivi():day(tab));msg="";
+document.getElementById("tm").style.display=P[tab]?"flex":"none"}
+const refresh=c=>{c.querySelector(".st").innerHTML=stat(c.dataset.id,c.dataset.d)};
+document.addEventListener("click",e=>{
+const b=e.target.closest("[data-a]");if(!b)return;
+const a=b.dataset.a,c=b.closest(".ex");
+if(a==="tab"){tab=+b.dataset.d;render();window.scrollTo(0,0)}
+else if(a==="wm"||a==="wp"){const id=c.dataset.id;setW(id,Math.max(0,(W(id)||0)+(a==="wp"?1:-1)));c.querySelector(".w").value=S.w[id];refresh(c)}
+else if(a==="fin"){finish(+b.dataset.d)}
+else if(a==="clr"){for(const k in S.r)if(k.startsWith(b.dataset.d+":"))delete S.r[k];save();render()}});
+document.addEventListener("input",e=>{
+const t=e.target,c=t.closest(".ex");if(!c)return;
+const id=c.dataset.id,d=c.dataset.d;
+if(t.classList.contains("rp")){const k=d+":"+id,r=S.r[k]=S.r[k]||[],i=+t.dataset.i;r[i]=t.value===""?null:parseInt(t.value,10);t.classList.toggle("ok",r[i]>=12&&!EX[id][4]);save();refresh(c)}
+else if(t.classList.contains("w")){setW(id,t.value===""?null:parseFloat(t.value));refresh(c)}});
+let end=0,iv=0;const tb=document.getElementById("tb");
+function tick(){const l=Math.max(0,Math.ceil((end-Date.now())/1000));
+tb.textContent=l?`Repos ${Math.floor(l/60)}:${String(l%60).padStart(2,"0")}`:"C’est reparti !";
+if(!l){clearInterval(iv);iv=0;tb.classList.add("done");try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}}
+tb.onclick=()=>{end=Date.now()+120000;clearInterval(iv);tb.classList.remove("done");tick();iv=setInterval(tick,250)};
+render();
+if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }
+(async()=>{try{
+if(!window.claude)return;
+const db=await claude.use("db"),user=await claude.use("user");
+if(!db||!user)return;
+const id=await user.id();if(!id)return;
+DB=db;UID=id;
+const st=await DB.doc(base()+"/state").get(),fc=st.metadata&&st.metadata.fromCache;
+if(st.exists&&(st.data().t||0)>S.t){const lg=S.log;S=Object.assign({w:{},r:{},s:{},h:[],t:0},clone(st.data()),{log:lg})}else if(!fc&&S.t)pushState();
+const q=await DB.collection(base()+"/lists/log").get(),rl={};
+q.docs.forEach(x=>{const o=x.data()||{},m=o.m;if(!/^\d{4}-\d{2}$/.test(m)||!Array.isArray(o.s))return;const cur=S.log[m]=S.log[m]||[];rl[m]=o.s.length;o.s.forEach(s=>{if(okS(s)&&/^\d{4}-\d{2}-\d{2}-\d$/.test(s.id)&&!cur.some(y=>y.id===s.id))cur.push(clone(s))})});
+for(const m in S.log)if(S.log[m].length>(rl[m]||0))DB.doc(base()+"/lists/log/"+m).set({m:m,s:clone(S.log[m])}).catch(()=>{});
+store();SY="Synchronisé avec ton compte.";
+if(!document.activeElement||document.activeElement.tagName!=="INPUT")render()
+}catch(e){SY="Synchronisation impossible : données gardées sur ce téléphone."}})();
+</script>
+</body>
+</html>
